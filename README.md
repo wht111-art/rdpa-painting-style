@@ -1,0 +1,1 @@
+# rdpa-painting-style
