@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Data and caches
+data/
+cache/
+art_split/
+art18_split/
+tomato_split/
+prediction_results*/
+test_result/
+runs_ext/
+
+# Keep only the released checkpoint/configuration under runs/
+runs/*
+!runs/pre100_branch_full/
+!runs/pre100_branch_full/best_model.pth
+!runs/pre100_branch_full/results.json
+!runs/pre100_branch_full/classification_report.txt
+
+# Large / temporary files
+_tmp_*
+_timm_wheel/
+*.bmp
+*.zip
+*.pth
+!runs/pre100_branch_full/best_model.pth
+best_model_v2.pth
+best_model_v2.zip
+
+# Office / OS files
+*.docx
+~$*
+.DS_Store
+Thumbs.db
