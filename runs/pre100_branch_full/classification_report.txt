@@ -1,0 +1,19 @@
+数据集: custom
+类别: ['02_Early_Renaissance', '08_Realism', '09_Impressionism', '14_Cubism', '16_AbstractArt']
+划分: 3:1:1  seed=42
+参数量: 3,497,711
+训练用时: 143.2 min
+
+准确率=88.82%  宏F1=89.54%  加权F1=88.82%
+
+                      precision    recall  f1-score   support
+
+02_Early_Renaissance     0.9866    0.9800    0.9833       150
+          08_Realism     0.8436    0.8542    0.8489       240
+    09_Impressionism     0.8675    0.8571    0.8623       252
+           14_Cubism     0.8889    0.9106    0.8996       246
+      16_AbstractArt     0.8937    0.8726    0.8831       212
+
+            accuracy                         0.8882      1100
+           macro avg     0.8961    0.8949    0.8954      1100
+        weighted avg     0.8884    0.8882    0.8882      1100

@@ -1,0 +1,87 @@
+{
+  "name": "custom",
+  "classes": [
+    "02_Early_Renaissance",
+    "08_Realism",
+    "09_Impressionism",
+    "14_Cubism",
+    "16_AbstractArt"
+  ],
+  "n_classes": 5,
+  "attn": "full",
+  "attn_from": 1,
+  "cbam_impl": "original",
+  "freeze_epochs": 0,
+  "dropout": 0.5,
+  "mixup": 0.2,
+  "hflip": true,
+  "rotation": 10,
+  "affine": 0.0,
+  "perspective": 0.0,
+  "blur": 0.0,
+  "erase_p": 0.25,
+  "jitter": 0.3,
+  "ema": false,
+  "tta": false,
+  "crop_min": 0.6,
+  "pretrained": true,
+  "img_size": 320,
+  "label_smoothing": 0.1,
+  "loss": "ls",
+  "focal_gamma": 2.0,
+  "focal_alpha": false,
+  "focal_ls": 0.0,
+  "attn_residual": true,
+  "gamma_init": 0.1,
+  "single_residual": false,
+  "samples_per_class": null,
+  "eval_resize": null,
+  "class_weights": false,
+  "n_total": 5497,
+  "n_train": 3298,
+  "n_val": 1099,
+  "n_test": 1100,
+  "split": "3:1:1",
+  "split_file": null,
+  "seed": 42,
+  "params": 3497711,
+  "epochs_run": 100,
+  "best_epoch": 75,
+  "best_val_acc": 89.08098271155596,
+  "test_acc": 88.81818181818181,
+  "macro_f1": 89.54135221789326,
+  "weighted_f1": 88.82005473590493,
+  "per_class": {
+    "02_Early_Renaissance": {
+      "precision": 0.9865771812080537,
+      "recall": 0.98,
+      "f1": 0.9832775919732442,
+      "support": 150
+    },
+    "08_Realism": {
+      "precision": 0.8436213991769548,
+      "recall": 0.8541666666666666,
+      "f1": 0.8488612836438924,
+      "support": 240
+    },
+    "09_Impressionism": {
+      "precision": 0.8674698795180723,
+      "recall": 0.8571428571428571,
+      "f1": 0.8622754491017964,
+      "support": 252
+    },
+    "14_Cubism": {
+      "precision": 0.8888888888888888,
+      "recall": 0.9105691056910569,
+      "f1": 0.8995983935742972,
+      "support": 246
+    },
+    "16_AbstractArt": {
+      "precision": 0.893719806763285,
+      "recall": 0.8726415094339622,
+      "f1": 0.883054892601432,
+      "support": 212
+    }
+  },
+  "train_time_min": 143.15181178251902
+}
