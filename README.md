@@ -1,6 +1,6 @@
 # RDPA-Net
 
-**Residual-Gated Dual-Branch Parallel Attention Network for Painting Style Classification**
+**A Residual-Gated Dual-Branch Parallel Attention Framework for Painting Style Classification**
 
 This repository contains the official code and the main checkpoint for the paper:
 
@@ -115,13 +115,16 @@ Please cite the paper when using this code or checkpoint:
 
 ```bibtex
 @article{rdpa_net_2026,
-  title   = {A Dual-Branch Parallel Attention Framework Based on Improved MobileNetV1 for Painting Style Classification},
-  author  = {TODO},
-  journal = {TODO},
-  year    = {2026}
+  title   = {RDPA-Net: A Residual-Gated Dual-Branch Parallel Attention Framework for Painting Style Classification},
+  author  = {[Author's name, to be added when published]},
+  journal = {[Journal name, to be supplemented after acceptance]}
+  year    = {2026},
+  note={Manuscript submitted for publication}  
 }
 ```
 
-## License
+# Contact Information
 
-The code is released under the MIT License (see `LICENSE`). The checkpoint was trained with ImageNet-pretrained MobileNetV1 weights obtained through `timm`; check the licenses of `timm`, the pretrained weights, and the Pandora18K dataset before redistribution or commercial use.
+If you encounter code running issues or academic exchange needs, please contact:  
+Email:wanghuiting@huuc.edu.cn 
+GitHub Issue：Submit an issue directly in this warehouse
