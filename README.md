@@ -2,10 +2,6 @@
 
 **A Residual-Gated Dual-Branch Parallel Attention Framework for Painting Style Classification**
 
-This repository contains the official code and the main checkpoint for the paper:
-
-> *A Dual-Branch Parallel Attention Framework Based on Improved MobileNetV1 for Painting Style Classification*
-
 RDPA-Net combines ShuffleAttention and CBAM in parallel, fuses the two branches with L1-normalized learnable weights, and inserts the resulting module into a MobileNetV1 backbone through a residual gate.
 
 ## Highlights
