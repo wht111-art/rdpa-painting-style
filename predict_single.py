@@ -1,3 +1,18 @@
+# -*- coding: utf-8 -*-
+"""单张/多张图片推理
+
+示例：
+    # 单张：输出预测图 + 终端 top-k
+    python predict_single.py --run pre100_branch_full --image art_split/test/09_Impressionism/xxx.jpg --out fig_pred.png
+
+    # 一个目录：生成 2x3 的预测网格
+    python predict_single.py --run pre100_branch_full --image art_split/test --max-images 6 --cols 3 --out fig_grid.png
+
+说明：
+    - 输入预处理与评测脚本一致：Resize(s) + CenterCrop(s)，s 取 results.json 的 img_size（预训练 320，从头 224）。
+    - 加载 RDPA-Net 最终模型结构。
+    - 类别名默认显示中文；加 --en 显示原始英文类名。
+"""
 import argparse
 import json
 import os
