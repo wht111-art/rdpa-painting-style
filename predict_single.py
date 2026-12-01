@@ -1,18 +1,3 @@
-# -*- coding: utf-8 -*-
-"""单张/多张图片推理，并生成论文用预测图。
-
-示例：
-    # 单张：输出预测图 + 终端 top-k
-    python predict_single.py --run pre100_branch_full --image art_split/test/09_Impressionism/xxx.jpg --out fig_pred.png
-
-    # 一个目录：生成 2x3 的预测网格
-    python predict_single.py --run pre100_branch_full --image art_split/test --max-images 6 --cols 3 --out fig_grid.png
-
-说明：
-    - 输入预处理与评测脚本一致：Resize(s) + CenterCrop(s)，s 取 results.json 的 img_size（预训练 320，从头 224）。
-    - 自动识别 attn / cbam_impl / attn_residual / single_residual，兼容历史 checkpoint。
-    - 类别名默认显示中文；加 --en 显示原始英文类名。
-"""
 import argparse
 import json
 import os
@@ -24,7 +9,7 @@ from PIL import Image
 from torchvision import transforms
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from model import MobileNetV1_ShuffleAtt
+from model import RDPANet
 
 try:
     sys.stdout.reconfigure(encoding="utf-8")
@@ -68,27 +53,13 @@ def load_model(run: str, device: torch.device):
 
     res = json.load(open(res_path, encoding="utf-8"))
     ck = torch.load(ckpt_path, map_location=device)
-    sd = ck["model_state"]
 
-    attn = res.get("attn", "full")
-    attn_residual = any(k.endswith(".gamma") for k in sd)
-    single_residual = bool(res.get("single_residual", False))
-    if attn in ("shuffle", "cbam") and attn_residual:
-        single_residual = True
-    cbam_impl = res.get("cbam_impl")
-    if not cbam_impl:
-        cbam_impl = "simple" if any("channel_att" in k for k in sd) else "original"
-
-    model = MobileNetV1_ShuffleAtt(
+    model = RDPANet(
         num_classes=res["n_classes"],
-        attn=attn,
         dropout=res.get("dropout", 0.5),
-        attn_from=res.get("attn_from", 1),
-        cbam_impl=cbam_impl,
-        attn_residual=attn_residual,
-        single_residual=single_residual,
+        gamma_init=res.get("gamma_init", 0.1),
     ).to(device)
-    model.load_state_dict(sd)
+    model.load_state_dict(ck["model_state"])
     model.eval()
 
     img_size = res.get("img_size") or 224
@@ -236,7 +207,7 @@ def main():
     else:
         im, preds = predict(model, src, tf, device, args.topk)
         true_name = true_name_from_path(src, classes)
-        print(f"模型: {args.run} | img_size={img_size} | attn={res.get('attn')}")
+        print(f"模型: {args.run} | img_size={img_size} | RDPA-Net")
         for rank, (idx, prob) in enumerate(preds, 1):
             print(f"  {rank}. {classes[idx]}: {prob * 100:.2f}%")
         out = args.out or f"pred_{src.stem}.png"
