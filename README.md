@@ -81,8 +81,6 @@ python train_general.py \
   --batch-size 16 \
   --lr 1e-3 \
   --lr-backbone 1e-5 \
-  --attn full \
-  --attn-from 1 \
   --gamma-init 0.1 \
   --seed 42 \
   --out runs/pre100_branch_full
