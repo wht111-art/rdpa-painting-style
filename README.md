@@ -8,7 +8,7 @@ The project aims to construct an efficient painting style classification model u
 ```
 RDPA-Net/
 ├── model.py                         # Definition of RDPA-Net
-├── train_general.py                 # Main script for model training
+├── train.py                 # Main script for model training
 ├── predict_single.py                # Model prediction script
 ├── requirements.txt                 # Python dependencies
 ├── LICENSE
@@ -70,22 +70,23 @@ Each class folder contains the painting images of that style. The fixed training
 Note: the five-class and 18-class splits are image-level rather than artist-disjoint, so works by the same artist may appear in both training and test sets. This limitation is discussed in the paper.
 
 # Model Training
-Use the `train_general.py` script for model training. The default `--config art` expects the dataset at `data/Pandora18K_5class/`:
+Use the `train.py` script for model training. The script expects the dataset at `data/Pandora18K_5class/` by default:
 ```
-python train_general.py \
-  --config art \
+python train.py \
+  --data data/Pandora18K_5class \
   --split-file splits/art5_seed42.csv \
   --pretrained \
   --img-size 320 \
   --epochs 100 \
   --batch-size 16 \
+  --test-batch-size 32 \
   --lr 1e-3 \
   --lr-backbone 1e-5 \
   --gamma-init 0.1 \
   --seed 42 \
   --out runs/pre100_branch_full
 ```
-If the dataset is stored elsewhere, add `--data /path/to/Pandora18K_5class`.
+If the dataset is stored elsewhere, point `--data` to that directory.
 
 During training, model weights and evaluation results are automatically saved to the output directory. After training, the model is evaluated on the test set.
 
