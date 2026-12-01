@@ -1,3 +1,10 @@
+"""RDPA-Net: Residual-Gated Dual-Branch Parallel Attention Network.
+
+Final model used in the paper:
+MobileNetV1 + parallel ShuffleAttention/CBAM + L1-normalized fusion
++ residual gate. Attention is inserted after MobileNet blocks 1-9 and 12.
+"""
+
 import torch
 import torch.nn.functional as F
 from torch import nn
