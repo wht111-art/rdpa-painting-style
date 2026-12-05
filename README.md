@@ -67,7 +67,6 @@ Each class folder contains the painting images of that style. The fixed training
 | Abstract art | 638 | 213 | 212 | 1,063 |
 | **Total** | **3,298** | **1,099** | **1,100** | **5,497** |
 
-Note: the five-class and 18-class splits are image-level rather than artist-disjoint, so works by the same artist may appear in both training and test sets. This limitation is discussed in the paper.
 
 # Model Training
 Use the `train.py` script for model training. The script expects the dataset at `data/Pandora18K_5class/` by default:
